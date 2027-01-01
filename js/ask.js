@@ -36,3 +36,10 @@ export const isAskTurn = turn => turn % (FREE_TURNS + 1) === FREE_TURNS;
 export function parseWords(text) {
   return [...new Set(text.split(/[,，\n]/).map(w => w.trim().slice(0, 12)).filter(Boolean))].slice(0, 12);
 }
+
+export const keyOf = (name, size) => `${name}|${size}`;
+/** 아직 본 적 없는 영상만, 오래된 것부터 */
+export function pickNew(files, seen) {
+  const known = new Set(seen);
+  return files.filter(f => !known.has(keyOf(f.name, f.size))).sort((a, b) => a.lastModified - b.lastModified);
+}

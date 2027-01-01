@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ITEMS, makeAsk, answer, isAskTurn, parseWords } from '../js/ask.js';
+import { ITEMS, makeAsk, answer, isAskTurn, parseWords, pickNew, keyOf } from '../js/ask.js';
 
 test('부탁한 물건은 고를 것 안에 한 번만 있고 직전과 다르다', () => {
   let previous = null;
@@ -35,4 +35,10 @@ test('자유 놀이 세 번 뒤에 부탁이 한 번 온다', () => {
 
 test('낱말은 쉼표로 나누고 두 낱말 표현은 지킨다', () => {
   assert.deepEqual(parseWords(' 기차, 눈 와,기차,\n터널,, '), ['기차', '눈 와', '터널']);
+});
+
+test('폴더에서는 처음 보는 영상만 오래된 것부터 가져온다', () => {
+  const f = (name, size, lastModified) => ({ name, size, lastModified });
+  const files = [f('c', 1, 30), f('a', 1, 10), f('b', 1, 20), f('b', 2, 5)];
+  assert.deepEqual(pickNew(files, [keyOf('a', 1)]).map(x => keyOf(x.name, x.size)), ['b|2', 'b|1', 'c|1']);
 });
