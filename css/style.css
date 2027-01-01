@@ -1,0 +1,73 @@
+:root{color-scheme:light;--red:#d93a2b;--cream:#fff4dc;--ink:#23303a;--sky:#7fcbe0;--snow:#f7fbfd}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--sky);color:var(--ink);font:18px/1.4 "Do Hyeon","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#stage{position:fixed;inset:0}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{font-family:inherit;text-anchor:middle;fill:var(--ink)}
+svg [data-tap]{cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,[data-tap]:focus-visible{outline:4px solid #1463a5;outline-offset:3px}
+
+.dock{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));pointer-events:none}
+.dock div{display:flex;gap:12px}
+.toy{pointer-events:auto;min-width:88px;height:96px;padding:6px 10px;border:4px solid var(--ink);border-radius:22px;background:var(--cream);font-size:22px;line-height:1;display:grid;justify-items:center;align-content:center;gap:4px;box-shadow:0 6px 0 var(--ink)}
+.toy svg{width:48px;height:44px}
+.toy:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.toy.main{background:var(--red);color:#fff;min-width:112px}
+.toy[aria-pressed=true]{background:#bfe6f2}
+.toy.call{animation:call 1.2s ease-in-out infinite}
+.back{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top))}
+@keyframes call{50%{transform:translateY(-10px)}}
+
+#word{position:fixed;z-index:5;left:0;top:0;padding:6px 24px 8px;background:#fff;border:5px solid var(--ink);border-radius:24px;font-size:clamp(40px,7vw,76px);line-height:1.1;white-space:nowrap;pointer-events:none;opacity:0}
+#word small{display:block;font-size:.42em;text-align:center}
+#word.on{animation:word 1.7s ease-out both}
+@keyframes word{0%{opacity:0;scale:.5}12%{opacity:1;scale:1.08}20%,80%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+
+#parent{position:fixed;z-index:6;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:48px;height:48px;padding:2px;border:0;background:none;opacity:.55}
+#parent circle{fill:var(--ink)}
+#parent .ring{fill:#fff8;stroke:var(--ink);stroke-width:4;stroke-dasharray:114;stroke-dashoffset:114}
+#parent.hold .ring{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0}
+
+.wheel{transform-box:fill-box;transform-origin:center}
+.smoke{animation:smoke 1.8s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:translate(-150px,-110px) scale(2.2)}}
+.glow{animation:glow .9s ease-in-out infinite}
+@keyframes glow{50%{opacity:.25}}
+.no{animation:no .5s ease-in-out}
+@keyframes no{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.joy{animation:joy .45s ease-in-out 4}
+@keyframes joy{50%{transform:translateY(-34px) rotate(4deg)}}
+.chew{animation:chew .28s ease-in-out 5}
+@keyframes chew{50%{transform:scaleY(.35)}}
+.bear,.mouth{transform-box:fill-box;transform-origin:50% 90%}
+.mouth{transform-origin:center}
+
+.cinema{position:absolute;inset:0;background:#7a1f2b;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(150px,24%);gap:14px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:var(--cream)}
+.screen{position:relative;border:8px solid #e9b949;border-radius:14px;background:#101418;overflow:hidden;display:grid;place-items:center}
+.screen video,.screen>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.again{position:absolute;z-index:1;color:var(--ink)}
+.words{display:flex;flex-direction:column;gap:10px;overflow-y:auto;touch-action:pan-y;padding:52px 4px 8px 0}
+.words button{flex:none;min-height:72px;padding:6px 10px;border:4px solid var(--ink);border-radius:18px;background:var(--cream);color:var(--ink);font-size:clamp(28px,4vw,44px);line-height:1.05;box-shadow:0 5px 0 #3e0f16}
+.words button:active{transform:translateY(4px);box-shadow:none}
+.friend{width:120px;height:110px;align-self:center;flex:none}
+.reel{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;touch-action:pan-x;padding-bottom:8px;color:var(--ink)}
+.reel .toy{flex:none;min-width:104px;height:88px}
+.reel video{width:72px;height:44px;object-fit:cover;border-radius:6px;pointer-events:none}
+.ear.live{background:#ffb5a8}
+
+dialog{width:min(680px,94vw);max-height:90vh;overflow:auto;touch-action:pan-y;padding:22px;border:0;border-radius:18px;background:#fff;color:var(--ink);font:16px/1.55 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;user-select:text}
+dialog::backdrop{background:#10202bb0}
+dialog h2{margin:0 0 4px;font-size:24px;line-height:1.2}dialog h3{margin:22px 0 6px;font-size:18px}
+dialog p{margin:4px 0}
+dialog label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid #d6dfe4}
+dialog input[type=checkbox]{width:28px;height:28px;flex:none}
+dialog input[type=text],dialog select{font:inherit;padding:10px;border:2px solid #7b8b95;border-radius:10px;min-height:44px}
+dialog .clip{padding:10px 0;border-bottom:1px solid #d6dfe4}
+dialog .clip label{display:block;border:0}dialog .clip input{width:100%}
+dialog button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+dialog .done{background:var(--ink);color:#fff;margin-top:20px}
+@media(max-height:480px){.toy{height:72px;min-width:68px;font-size:17px;border-width:3px}.toy svg{width:36px;height:32px}.reel .toy{height:64px}.words button{min-height:54px}.friend{display:none}}
+@media(max-width:560px){.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.cinema{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.words{flex-flow:row wrap;padding:0;max-height:34vh}.friend{display:none}}
+@media(prefers-reduced-motion:reduce){.toy.call,.glow{animation:none}.smoke{display:none}}
