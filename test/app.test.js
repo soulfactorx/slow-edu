@@ -6,14 +6,14 @@ import { files, stamped } from '../tools/stamp.mjs';
 
 const clips = [
   { id: 1, name: 'a.mp4', words: ['기차', '눈 와'], blob: new Blob([new Uint8Array([1, 2, 3])], { type: 'video/mp4' }) },
-  { id: 2, name: 'b.webm', words: [], blob: new Blob([new Uint8Array(5000).fill(7)], { type: 'video/webm' }) },
+  { id: 2, name: 'b.webm', words: [], box: true, blob: new Blob([new Uint8Array(5000).fill(7)], { type: 'video/webm' }) },
 ];
 
 test('보관했다가 되살리면 영상, 낱말, 설정이 그대로다', async () => {
   const got = await unpack(pack(clips, { choices: 3 }));
   assert.equal(got.settings.choices, 3);
   for (const [i, c] of got.clips.entries()) {
-    assert.deepEqual([c.id, c.name, c.words, c.blob.type], [clips[i].id, clips[i].name, clips[i].words, clips[i].blob.type]);
+    assert.deepEqual([c.id, c.name, c.words, c.box, c.blob.type], [clips[i].id, clips[i].name, clips[i].words, !!clips[i].box, clips[i].blob.type]);
     assert.deepEqual(await c.blob.arrayBuffer(), await clips[i].blob.arrayBuffer());
   }
 });

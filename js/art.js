@@ -71,6 +71,8 @@ export const icon = {
   film: `<rect x="4" y="8" width="40" height="30" rx="5" fill="#b9566a" stroke="${INK}" stroke-width="3"/><path d="M20 15l12 8-12 8z" fill="#fff"/>`,
   train: `<path d="M4 34V10h16v10h20v14z" fill="#d93a2b" stroke="${INK}" stroke-width="3"/><circle cx="14" cy="37" r="6" fill="#3b4750"/><circle cx="34" cy="37" r="6" fill="#3b4750"/>`,
   plus: `<circle cx="24" cy="23" r="19" fill="#4b9e8e" stroke="${INK}" stroke-width="3"/><path d="M24 13v20M14 23h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  minus: `<circle cx="24" cy="23" r="19" fill="#d93a2b" stroke="${INK}" stroke-width="3"/><path d="M14 23h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  box: `<path d="M6 18h36v22H6z" fill="#d98e43" stroke="${INK}" stroke-width="3"/><path d="M6 18L2 8h18l4 10 4-10h18l-4 10z" fill="#f2c14b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`,
   again: `<path d="M38 24a14 14 0 1 1-5-11" fill="none" stroke="${INK}" stroke-width="6"/><path d="M27 15h13V3z" fill="${INK}"/>`,
   ear: `<path d="M14 20a10 10 0 0 1 21 0c0 10-10 10-10 18-2 5-9 4-9-1" fill="#e5bd8d" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`,
 };
