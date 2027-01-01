@@ -2,7 +2,7 @@
 import { parseWords } from './ask.js';
 
 const KEY = 'train-village';
-const defaults = { voice: true, asks: true, pictures: true, english: false, choices: 2, echo: false, words: '', seen: [], progress: null, days: {} };
+const defaults = { voice: true, asks: true, pictures: true, english: false, choices: 2, echo: false, words: '', seen: [], progress: null, ride: '', rides: true, days: {} };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장소를 못 쓰면 기본값으로 논다 */ }
 export const settings = { ...defaults, ...saved };

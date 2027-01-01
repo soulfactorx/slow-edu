@@ -19,6 +19,9 @@ button:focus-visible,[data-tap]:focus-visible{outline:4px solid #1463a5;outline-
 .toy.main{background:var(--red);color:#fff;min-width:112px}
 .toy[aria-pressed=true]{background:#bfe6f2}
 .toy.call{animation:call 1.2s ease-in-out infinite}
+.rides{position:absolute;z-index:2;left:50%;translate:-50% 0;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 118px);display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:max-content;max-width:94vw;padding:14px 14px 20px;border:5px solid var(--ink);border-radius:28px;background:#bfe6f2}
+.rides[hidden]{display:none}
+.rides .toy{width:112px;height:112px}.rides .toy svg{width:84px;height:70px}
 .back{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top))}
 @keyframes call{50%{transform:translateY(-10px)}}
 
@@ -54,6 +57,10 @@ g.call .halo{opacity:.9;animation:glow .9s ease-in-out infinite}
 #parent.hold .ring{transition:stroke-dashoffset 3s linear;stroke-dashoffset:0}
 
 .wheel{transform-box:fill-box;transform-origin:center}
+.flame{animation:flame .18s linear infinite alternate;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes flame{to{transform:scaleX(.8)}}
+.sails{animation:sails 9s linear infinite}
+@keyframes sails{to{transform:rotate(360deg)}}
 .smoke{animation:smoke 1.8s ease-out forwards;transform-box:fill-box;transform-origin:center}
 @keyframes smoke{from{opacity:.9;transform:scale(.4)}to{opacity:0;transform:translate(-150px,-110px) scale(2.2)}}
 .glow{animation:glow .9s ease-in-out infinite}
@@ -104,7 +111,7 @@ dialog textarea{width:100%;height:160px;font:14px/1.5 system-ui}
 dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 dialog .done{background:var(--ink);color:#fff;margin-top:20px}
 .dock.many .toy{min-width:72px;padding:6px 4px;font-size:19px}.dock.many,.dock.many div{gap:8px}
-@media(max-height:480px){#gift{width:60px;height:60px;padding:8px}.dock.many .toy{min-width:56px;font-size:15px}.toy{height:72px;min-width:68px;font-size:17px;border-width:3px}.toy svg{width:36px;height:32px}.reel .toy,.tools .toy{height:64px;min-width:60px}.words button{min-height:54px}.friend{display:none}}
-@media(max-width:560px){.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.shelf{flex-direction:column;gap:8px}.tools{gap:7px;flex-wrap:wrap}.tools .toy{min-width:62px;height:78px}}
+@media(max-height:480px){.rides{bottom:92px}.rides .toy{width:84px;height:80px}.rides .toy svg{width:60px;height:46px}#gift{width:60px;height:60px;padding:8px}.dock.many .toy{min-width:56px;font-size:15px}.toy{height:72px;min-width:68px;font-size:17px;border-width:3px}.toy svg{width:36px;height:32px}.reel .toy,.tools .toy{height:64px;min-width:60px}.words button{min-height:54px}.friend{display:none}}
+@media(max-width:560px){.rides .toy{width:96px;height:96px}.rides .toy svg{width:66px;height:56px}.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.shelf{flex-direction:column;gap:8px}.tools{gap:7px;flex-wrap:wrap}.tools .toy{min-width:62px;height:78px}}
 @media(orientation:portrait){.dock.many{flex-direction:column;align-items:center}.dock.many div{flex-wrap:wrap;justify-content:center}.cinema{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.words{flex-flow:row wrap;padding:0;max-height:34vh}.words button{padding:6px 18px}.friend{display:none}}
-@media(prefers-reduced-motion:reduce){.toy.call,.glow{animation:none}.smoke{display:none}#gift.ready,g.call .halo{animation:none}}
+@media(prefers-reduced-motion:reduce){.toy.call,.glow{animation:none}.smoke{display:none}#gift.ready,g.call .halo,.flame,.sails{animation:none}}

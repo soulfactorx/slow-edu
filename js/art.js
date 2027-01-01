@@ -17,7 +17,7 @@ export const items = {
 Object.assign(items, things);
 export const item = (word, x = 0, y = 0, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${items[word]}</g>`;
 
-const wheel = (x, r = 21) => `<g transform="translate(${x} 0)"><g class="wheel"><circle r="${r}" fill="#3b4750" ${line}/><path d="M0-${r - 5}V${r - 5}M-${r - 5} 0H${r - 5}" stroke="#c9d3d8" stroke-width="5"/></g></g>`;
+export const wheel = (x, r = 21) => `<g transform="translate(${x} 0)"><g class="wheel"><circle r="${r}" fill="#3b4750" ${line}/><path d="M0-${r - 5}V${r - 5}M-${r - 5} 0H${r - 5}" stroke="#c9d3d8" stroke-width="5"/></g></g>`;
 const COUNTS = ['하나', '둘', '셋', '넷', '다섯'];
 /** 짐칸에 실린 것. 물고기는 수가 다 보이게 조금 위에 싣는다. */
 export const cargoArt = (word, i) => COUNTS.includes(word) ? item(word, WAGONS[i], -124, .9) : item(word, WAGONS[i], -92, .9);
@@ -46,22 +46,15 @@ export const bear = (x, y, s = 1, { wear = [], asleep = false } = {}) => `<g tra
   <path d="M-46-134q46 22 92 0l-4 22q-42 16-84 0z" fill="#d93a2b" ${line}/>${wear.includes('리본') ? at('리본', 0, -118, .9) : ''}${wear.includes('안경') ? at('안경', 0, -222, 1.35).replace(/fill="#bfe6f2"/g, 'fill="#bfe6f280"') : ''}</g></g>`;
 
 const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" data-tap="thing" data-word="나무"><path d="M-8 0h16v-26h-16z" fill="#6b4a34"/><path d="M0-170l56 74H32l40 72H-72l40-72h-24z" fill="#2f7a62"/><path d="M0-170l26 34q-14 10-26 0-12 10-26 0zM-40-82q20 12 40 0 20 12 40 0l10 18q-26 12-50 0-24 12-50 0z" fill="#f7fbfd"/></g>`;
-const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" data-tap="thing" data-word="구름"><path d="M-90 30c-50 0-46-58-4-56 6-50 78-58 98-16 40-18 76 14 62 42 34 2 30 30 0 30z" fill="#fff"/></g>`;
-const mountain = (x, w, h, c) => `<g data-tap="thing" data-word="산"><path d="M${x - w} 520L${x} ${520 - h}L${x + w} 520z" fill="${c}"/><path d="M${x} ${520 - h}l${w * .34} ${h * .34}q-${w * .12} ${h * .1}-${w * .2} 0-${w * .1} ${h * .12}-${w * .2} 0-${w * .12} ${h * .1}-${w * .28} 0z" fill="#f7fbfd"/></g>`;
+export const cloud = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" data-tap="thing" data-word="구름"><path d="M-90 30c-50 0-46-58-4-56 6-50 78-58 98-16 40-18 76 14 62 42 34 2 30 30 0 30z" fill="#fff"/></g>`;
+export const mountain = (x, w, h, c) => `<g data-tap="thing" data-word="산"><path d="M${x - w} 520L${x} ${520 - h}L${x + w} 520z" fill="${c}"/><path d="M${x} ${520 - h}l${w * .34} ${h * .34}q-${w * .12} ${h * .1}-${w * .2} 0-${w * .1} ${h * .12}-${w * .2} 0-${w * .12} ${h * .1}-${w * .28} 0z" fill="#f7fbfd"/></g>`;
 export const house = (x, color, sign, tap, icon) => `<g transform="translate(${x} 560)" data-tap="${tap}" data-word="${sign}"><path d="M-130 0V-150H130V0z" fill="${color}" ${line}/><path d="M-164-142L0-250 164-142z" fill="#f7fbfd" ${line}/><path d="M-30 0v-84h60V0z" fill="#6b4a34" ${line}/><rect x="-106" y="-112" width="50" height="46" fill="#ffe08a" ${line}/><rect x="56" y="-112" width="50" height="46" fill="#ffe08a" ${line}/><rect x="-62" y="-168" width="124" height="50" rx="8" fill="#fff4dc" ${line}/><text y="-132" font-size="36">${sign}</text>${icon}</g>`;
 /** 기차를 앞에서 가리는 터널 산. 폭이 기차보다 넓어 완전히 숨었다 나온다. */
 export const TUNNEL = 1000;
-const tunnel = `<g data-tap="thing" data-word="터널"><path d="M0 660V430q20-60 90-70 90-150 250-170 190-60 350 60 170 40 220 130 80 20 90 80v200z" fill="#8ea7ad" ${line}/><path d="M92 352q80-150 250-164 190-58 348 60 130 30 192 104-60-20-96 10-50-40-110 0-60-60-130-10-80-50-140 10-70-50-140 0-70-50-174-10z" fill="#f7fbfd"/><path d="M0 660V450q0-26 26-26h24v236zM1000 660V450q0-26-26-26h-24v236z" fill="#5d6b73" ${line}/><path d="M2 500h46M2 550h46M2 600h46M952 500h46M952 550h46M952 600h46" stroke="#c9d3d8" stroke-width="4"/><text x="500" y="420" font-size="64" fill="#fff">터널</text></g>`;
+export const tunnel = `<g data-tap="thing" data-word="터널"><path d="M0 660V430q20-60 90-70 90-150 250-170 190-60 350 60 170 40 220 130 80 20 90 80v200z" fill="#8ea7ad" ${line}/><path d="M92 352q80-150 250-164 190-58 348 60 130 30 192 104-60-20-96 10-50-40-110 0-60-60-130-10-80-50-140 10-70-50-140 0-70-50-174-10z" fill="#f7fbfd"/><path d="M0 660V450q0-26 26-26h24v236zM1000 660V450q0-26-26-26h-24v236z" fill="#5d6b73" ${line}/><path d="M2 500h46M2 550h46M2 600h46M952 500h46M952 550h46M952 600h46" stroke="#c9d3d8" stroke-width="4"/><text x="500" y="420" font-size="64" fill="#fff">터널</text></g>`;
 
 export const LOOP = 5600;
 export const HOUSES = { farm: ['#d93a2b', '농장'], paint: ['#b79ad0', '색칠'], bells: ['#f2c14b', '종'], sea: ['#58b3dc', '바다'], abc: ['#8fb7e0', 'ABC'] };
-/** 선물로 열린 것들을 마을 끝에 차례로 이어 붙인다. */
-export function grow(ids) {
-  const near = [...world.near];
-  let x = LOOP + 60;
-  for (const id of ids) { near.push({ id, x, w: 420, art: HOUSES[id] ? house(0, ...HOUSES[id], id, '') : scenery[id] }); x += 520; }
-  return { ...world, near, loop: ids.length ? x : LOOP };
-}
 export const world = {
   clouds: [[200, 120, 1], [760, 190, .7], [1250, 100, 1.1], [1750, 170, .8]].map(([x, y, s]) => ({ x, w: 300, art: cloud(0, y, s) })),
   far: [[200, 330, 330, '#7fb0c4'], [760, 400, 420, '#6ba0b8'], [1330, 330, 300, '#7fb0c4'], [1850, 420, 390, '#6ba0b8']].map(([x, w, h, c]) => ({ x, w: 900, art: mountain(0, w, h, c) })),
@@ -86,7 +79,10 @@ export const icon = {
   sun: `<circle cx="24" cy="23" r="11" fill="#f2c14b" stroke="${INK}" stroke-width="3"/><path d="M24 2v6M24 38v6M3 23h6M39 23h6M9 8l4 4M35 34l4 4M39 8l-4 4M13 34l-4 4" stroke="#f2a52b" stroke-width="4" stroke-linecap="round"/>`,
   go: '<path d="M14 6l26 18-26 18z" fill="#fff"/>', stop: '<rect x="10" y="8" width="28" height="30" rx="4" fill="#fff"/>',
   whistle: `<path d="M6 16h22l12-8v28l-12-8H6z" fill="#f2c14b" stroke="${INK}" stroke-width="3"/>`,
-  snow: `<path d="M24 4v38M7 13l34 20M41 13L7 33" stroke="#3b78b8" stroke-width="5" stroke-linecap="round"/>`,
+  비: `<path d="M8 24q-8-14 8-16 6-10 18-4 12 2 8 18z" fill="#dfe6ea" stroke="${INK}" stroke-width="3"/><path d="M14 30l-4 10M25 30l-4 10M36 30l-4 10" stroke="#3b78b8" stroke-width="5" stroke-linecap="round"/>`,
+  꽃: `<g fill="#f08fb0" stroke="${INK}" stroke-width="3"><circle cx="24" cy="12" r="8"/><circle cx="35" cy="21" r="8"/><circle cx="31" cy="34" r="8"/><circle cx="17" cy="34" r="8"/><circle cx="13" cy="21" r="8"/></g><circle cx="24" cy="24" r="6" fill="#fff1b8"/>`,
+  별: `<path d="M24 3l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 18l14-2z" fill="#f2c14b" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`,
+  눈: `<path d="M24 4v38M7 13l34 20M41 13L7 33" stroke="#3b78b8" stroke-width="5" stroke-linecap="round"/>`,
   film: `<rect x="4" y="8" width="40" height="30" rx="5" fill="#b9566a" stroke="${INK}" stroke-width="3"/><path d="M20 15l12 8-12 8z" fill="#fff"/>`,
   train: `<path d="M4 34V10h16v10h20v14z" fill="#d93a2b" stroke="${INK}" stroke-width="3"/><circle cx="14" cy="37" r="6" fill="#3b4750"/><circle cx="34" cy="37" r="6" fill="#3b4750"/>`,
   plus: `<circle cx="24" cy="23" r="19" fill="#4b9e8e" stroke="${INK}" stroke-width="3"/><path d="M24 13v20M14 23h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,

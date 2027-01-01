@@ -4,8 +4,8 @@ import bells from './scenes/bells.js';
 import bear from './scenes/bear.js';
 import cinema from './scenes/cinema.js';
 import { parentGate } from './parent.js';
-import { countOpen } from './store.js';
-import { PLACES } from './words.js';
+import { countOpen, settings, save } from './store.js';
+import { PLACES, nextRide } from './words.js';
 import * as J from './journey.js';
 import { gifts } from './gift.js';
 import { scan } from './library.js';
@@ -27,6 +27,8 @@ function go(next, delay = 0, turned = false) {
   leave = scenes[next](root, { go, state });
 }
 if (countOpen()) J.earn(3); // 날마다 처음 켜면 선물이 조금 차 있다.
+// 켤 때마다 다른 탈것으로 시작한다.
+if (settings.rides || !settings.ride) { settings.ride = settings.ride ? nextRide(settings.ride) : 'train'; save(); }
 // 갤러리에서 공유로 들어오면 그 영상을 바로 튼다.
 const shared = new URLSearchParams(location.search).has('shared');
 if (shared) { state.shared = true; history.replaceState(null, '', './'); }

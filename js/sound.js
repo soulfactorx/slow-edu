@@ -19,6 +19,16 @@ export const whistle = quiet(() => [0, .38].forEach((at, i) => [523, 659, 784].f
 export const chug = quiet(() => tone(95, 0, .09, { type: 'square', volume: .025, to: 55 }));
 export const pop = quiet(() => tone(420, 0, .12, { to: 780 }));
 export const thud = quiet(() => tone(190, 0, .16, { volume: .2, to: 70 }));
+/** 탈것마다 다른 경적 */
+const horns = {
+  train: whistle,
+  bus: quiet(() => [0, .26].forEach(t => [311, 392].forEach(f => tone(f, t, .2, { type: 'square', volume: .035 })))),
+  car: quiet(() => [0, .2].forEach(t => [440, 554].forEach(f => tone(f, t, .14, { type: 'square', volume: .03 })))),
+  coaster: quiet(() => { tone(300, 0, .5, { type: 'triangle', to: 1100 }); tone(1100, .5, .5, { type: 'triangle', to: 400 }); }),
+  boat: quiet(() => [131, 165].forEach(f => tone(f, 0, 1.1, { type: 'sawtooth', volume: .07 }))),
+  rocket: quiet(() => { tone(120, 0, 1, { type: 'sawtooth', volume: .06, to: 900 }); }),
+};
+export const horn = kind => horns[kind]();
 export const ring = f => quiet(() => { tone(f, 0, 1.3, { volume: .16 }); tone(f * 2.76, 0, .5, { volume: .04 }); })();
 export const munch = quiet(() => [0, .28, .56, .84].forEach(t => tone(240, t, .09, { type: 'sawtooth', volume: .05, to: 110 })));
 export const giggle = quiet(() => [0, .12, .24, .36].forEach((t, i) => tone(500 + i * 60, t, .1, { type: 'triangle', to: 720 })));

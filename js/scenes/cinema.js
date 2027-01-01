@@ -1,4 +1,5 @@
 import { sky, ground, rails, train, bear, icon, svg, world } from '../art.js';
+import { homeButton } from '../vehicles.js';
 import { showWord, replay, esc } from '../ui.js';
 import { clips } from '../store.js';
 import { addFiles, scan, boxClip } from '../library.js';
@@ -39,7 +40,7 @@ export default function cinema(root, { go, state }) {
   function draw() {
     const boxed = list.filter(c => c.box).reverse(), shown = list.filter(c => !c.box).reverse();
     if (!boxed.length) inBox = false;
-    $('.tools').innerHTML = `<button class="toy" data-do="village">${svg(icon.train)}기차</button><button class="toy" data-do="add">${svg(icon.plus)}넣어</button><button class="toy" data-do="out">${svg(icon.minus)}빼</button>${boxed.length ? `<button class="toy" data-do="box" aria-pressed="${inBox}">${svg(icon.box)}상자</button>` : ''}${needAsk ? `<button class="toy" data-do="scan">${svg(icon.again)}새 영상</button>` : ''}`;
+    $('.tools').innerHTML = `${homeButton('toy')}<button class="toy" data-do="add">${svg(icon.plus)}넣어</button><button class="toy" data-do="out">${svg(icon.minus)}빼</button>${boxed.length ? `<button class="toy" data-do="box" aria-pressed="${inBox}">${svg(icon.box)}상자</button>` : ''}${needAsk ? `<button class="toy" data-do="scan">${svg(icon.again)}새 영상</button>` : ''}`;
     $('.reel').classList.toggle('inbox', inBox);
     $('.reel').innerHTML = inBox ? boxed.map(c => thumb(c, 'box')).join('') : `${shown.map(c => thumb(c, 'clip')).join('')}<button class="toy" data-clip="0">${svg(icon.train)}눈 기차</button>`;
   }

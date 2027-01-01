@@ -1,5 +1,6 @@
 // 종. 세 번 마음대로 치면 곰이 짧은 가락을 들려주고, 똑같이 치면 조금씩 길어진다.
-import { sky, items, icon, svg, bear } from '../art.js';
+import { sky, items, bear } from '../art.js';
+import { homeButton } from '../vehicles.js';
 import { scene, showWord, isTall, timers, centre, replay } from '../ui.js';
 import { INKS } from '../words.js';
 import * as J from '../journey.js';
@@ -15,7 +16,7 @@ export default function bells(root, { go, state }) {
   const beams = tall ? [110, 370] : [150];
   root.innerHTML = scene(`${sky}<path d="M-400-900h2080v2800H-400z" fill="#2f4a75"/><g fill="#ffe9a0">${Array.from({ length: 26 }, (_, i) => `<circle cx="${(i * 211) % 1900 - 300}" cy="${(i * 137) % 900 - 200}" r="${3 + i % 3}"/>`).join('')}</g><path d="M-400 720q520-90 1040-30t1040-20v1300H-400z" fill="#f7fbfd"/>${beams.map(y => `<path d="M-400 ${y}h2080v26H-400z" fill="#8a5a35" stroke="#23303a" stroke-width="5"/>`).join('')}
     ${BELLS.map(([c], i) => `<g transform="translate(${at(i).join(' ')})" data-bell="${i}" data-tap="bell" role="button" aria-label="${c} 종"><circle r="120" fill="transparent"/><circle class="halo" r="118" fill="#ffe08a" opacity="0"/><path d="M0-170v70" stroke="#23303a" stroke-width="6"/><g class="swing" transform="scale(2.1)"><g>${items.종.replace('#f2c14b', INKS[c])}</g></g></g>`).join('')}${bear(640, tall ? 1000 : 830, tall ? 1 : .95, { wear: J.p().wear })}`,
-    `<button class="toy back" data-do="village">${svg(icon.train)}기차</button>`, '250 0 780 1040');
+    homeButton(), '250 0 780 1040');
   const $ = s => root.querySelector(s), bell = i => $(`[data-bell="${i}"]`), friend = $('.bear');
   let free = 0, song = null, step = 0, misses = 0, deaf = false, idle;
 

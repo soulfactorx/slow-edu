@@ -1,5 +1,6 @@
 // 곰의 하루. 밥을 먹고, 선물로 열린 일(씻기, 꾸미기, 잠자기)을 차례로 한 뒤 다시 밥을 먹는다.
-import { kitchen, bear as drawBear, items, item, icon, svg } from '../art.js';
+import { kitchen, bear as drawBear, items, item } from '../art.js';
+import { homeButton } from '../vehicles.js';
 import { scene, showWord, isTall, timers, pick, fly, centre, replay, esc } from '../ui.js';
 import { answer, isAskTurn } from '../ask.js';
 import * as J from '../journey.js';
@@ -21,7 +22,7 @@ export default function bearHouse(root, { go, state }) {
   if (!state.turned) { state.meal = 0; state.fed = 0; state.phase = state.act || 'feed'; state.act = null; }
   let kept = state.turned ? state.ask : null, ask = null, busy = false, last = null, idle, scrub = null;
   root.innerHTML = scene(`${kitchen}<g data-bubble transform="translate(${tall ? '-140 -200' : '0 0'})"></g><g data-bear></g><g data-front></g><g data-table></g><g data-over></g>`,
-    `<button class="toy back" data-do="village">${svg(icon.train)}기차</button>${earButton('dock')}`, '250 -20 780 1060');
+    `${homeButton()}${earButton('dock')}`, '250 -20 780 1060');
   const $ = s => root.querySelector(s), table = $('[data-table]'), bubble = $('[data-bubble]'), front = $('[data-front]'), over = $('[data-over]');
   const friend = () => $('.bear'), mouth = () => $('.mouth');
   const dress = asleep => { $('[data-bear]').innerHTML = drawBear(640, 640, 1.5, { wear: J.p().wear, asleep }); };
