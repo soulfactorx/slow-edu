@@ -1,6 +1,6 @@
 import { settings } from './store.js';
 import { say, pop } from './sound.js';
-import { ITEMS } from './ask.js';
+import { ITEMS } from './words.js';
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const box = document.getElementById('word');

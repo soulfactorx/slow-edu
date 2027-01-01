@@ -19,6 +19,7 @@ export const whistle = quiet(() => [0, .38].forEach((at, i) => [523, 659, 784].f
 export const chug = quiet(() => tone(95, 0, .09, { type: 'square', volume: .025, to: 55 }));
 export const pop = quiet(() => tone(420, 0, .12, { to: 780 }));
 export const thud = quiet(() => tone(190, 0, .16, { volume: .2, to: 70 }));
+export const ring = f => quiet(() => { tone(f, 0, 1.3, { volume: .16 }); tone(f * 2.76, 0, .5, { volume: .04 }); })();
 export const munch = quiet(() => [0, .28, .56, .84].forEach(t => tone(240, t, .09, { type: 'sawtooth', volume: .05, to: 110 })));
 export const giggle = quiet(() => [0, .12, .24, .36].forEach((t, i) => tone(500 + i * 60, t, .1, { type: 'triangle', to: 720 })));
 export const hooray = quiet(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .3, { type: 'triangle' })));

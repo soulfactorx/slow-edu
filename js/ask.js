@@ -1,10 +1,4 @@
 // 놀이 속 부탁의 규칙. 화면과 분리되어 있어 test/에서 바로 확인한다.
-export const ITEMS = [
-  { word: '사과', en: 'apple', food: true }, { word: '우유', en: 'milk', food: true },
-  { word: '빵', en: 'bread', food: true }, { word: '딸기', en: 'berry', food: true },
-  { word: '당근', en: 'carrot', food: true }, { word: '공', en: 'ball' },
-  { word: '모자', en: 'hat' }, { word: '컵', en: 'cup' },
-];
 export const FREE_TURNS = 3; // 자유롭게 세 번 놀면 부탁 한 번
 
 export function shuffle(list, rnd = Math.random) {
@@ -15,17 +9,23 @@ export function shuffle(list, rnd = Math.random) {
   }
   return a;
 }
-
-/** 직전과 다른 것을 부탁하고, 답의 자리는 매번 섞는다. */
-export function makeAsk(items, { count = 2, previous = null, rnd = Math.random } = {}) {
-  const target = shuffle(items.filter(i => i.word !== previous), rnd)[0];
-  const others = shuffle(items.filter(i => i !== target), rnd).slice(0, count - 1);
-  return { target, choices: shuffle([target, ...others], rnd), misses: 0 };
+function draw(list, weight, rnd) {
+  let at = rnd() * list.reduce((n, i) => n + weight(i), 0);
+  return list.find(i => (at -= weight(i)) < 0) || list.at(-1);
 }
 
-/** right: 맞음, again: 다시 부탁, show: 곰이 가리켜 줌 */
+/** 직전과 다른 것을 부탁하고, 답의 자리는 매번 섞는다. */
+export function makeAsk(items, { n = 2, need = 1, previous = null, weight = () => 1, rnd = Math.random } = {}) {
+  const targets = [];
+  while (targets.length < need) targets.push(draw(items.filter(i => i.word !== previous && !targets.includes(i)), weight, rnd));
+  const others = shuffle(items.filter(i => !targets.includes(i)), rnd).slice(0, n - need);
+  return { targets, left: [...targets], choices: shuffle([...targets, ...others], rnd), misses: 0 };
+}
+
+/** right: 모두 맞힘, more: 맞았고 하나 더, again: 다시 부탁, show: 곰이 가리켜 줌 */
 export function answer(ask, word) {
-  if (word === ask.target.word) return 'right';
+  const i = ask.left.findIndex(x => x.word === word);
+  if (i >= 0) { ask.left.splice(i, 1); return ask.left.length ? 'more' : 'right'; }
   ask.misses += 1;
   return ask.misses > 1 ? 'show' : 'again';
 }

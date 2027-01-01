@@ -5,6 +5,8 @@ import { esc } from './ui.js';
 import { say } from './sound.js';
 import { pack, unpack } from './backup.js';
 import { keepStorage } from './install.js';
+import { reportHtml, reportText } from './report.js';
+import * as J from './journey.js';
 
 const panel = document.getElementById('panel'), key = document.getElementById('parent');
 const check = (id, label) => `<label for="s-${id}">${label}<input type="checkbox" id="s-${id}" data-set="${id}" ${settings[id] ? 'checked' : ''}></label>`;
@@ -29,25 +31,30 @@ async function restore(file) {
 
 const SCAN = { ok: '새 영상을 모두 확인했습니다.', ask: '폴더를 볼 수 있게 허락해 주세요.', full: '저장 공간이 모자라 일부만 넣었습니다.', lost: '폴더를 열지 못했습니다. 다시 골라 주세요.', none: '' };
 const told = r => r ? `${r.added ? `영상 ${r.added}개를 넣었습니다. ` : ''}${SCAN[r.state]}` : '';
-let urls = [];
-async function open(onClose, note = '', at = 'backup') {
+let urls = [], tab = 'report';
+const TABS = { report: '기록', library: '영상', backup: '설정' };
+const part = (id, html) => `<section data-tab="${id}" ${tab === id ? '' : 'hidden'}>${html}</section>`;
+async function open(onClose, note = '', at = 'report') {
+  tab = at;
   const list = await clips(), folder = canFolder && await getFolder();
   urls.forEach(URL.revokeObjectURL);
   urls = list.map(c => URL.createObjectURL(c.blob));
   const days = Object.entries(settings.days).reverse();
   panel.innerHTML = `<h2 id="panel-title">부모 화면</h2><p>놀이를 바꾸면 바로 적용됩니다. 영상과 기록은 이 기기에만 남습니다.</p>
-  <h3>영상 넣기</h3><p>영화 화면의 ‘넣어’에서 여러 개를 한꺼번에 고를 수 있습니다. 설치한 뒤에는 갤러리에서 영상을 고르고 공유, 기차 마을을 눌러도 됩니다.</p>
+  <div class="tabs" role="tablist">${Object.entries(TABS).map(([id, name]) => `<button role="tab" data-open="${id}" aria-selected="${tab === id}">${name}</button>`).join('')}</div>
+  ${part('report', reportHtml(J.p(), esc))}
+  ${part('library', `<h3>영상 넣기</h3><p>영화 화면의 ‘넣어’에서 여러 개를 한꺼번에 고를 수 있습니다. 설치한 뒤에는 갤러리에서 영상을 고르고 공유, 기차 마을을 눌러도 됩니다.</p>
   ${!canFolder ? '' : folder ? `<p><b>${esc(folder.name)}</b> 폴더의 새 영상을 가져옵니다.</p><p class="row"><button data-scan>지금 확인</button><button data-link>폴더 바꾸기</button><button data-unlink>그만 가져오기</button></p>` : '<p>폴더를 한 번 고르면 새 영상을 저절로 가져옵니다. 폴더의 모든 영상이 아이에게 보이니, 보여도 되는 영상만 모은 폴더를 고르세요. 처음에는 최근 20개만 가져옵니다.</p><p class="row"><button data-link>폴더 고르기</button></p>'}
   <p role="status" data-library>${esc(at === 'library' ? note : '')}</p>
   <div class="clip"><label for="s-words">새 영상에 처음 붙일 낱말</label><input type="text" id="s-words" value="${esc(settings.words)}" placeholder="기차, 눈, 터널" maxlength="160" autocomplete="off"></div>
   <h3>영상에 나오는 낱말</h3><p>아이가 ‘빼’를 누른 영상은 지워지지 않고 상자에 들어갑니다. 완전히 지우는 것은 여기서만 됩니다.</p>${list.some(c => c.box) ? '<p class="row"><button data-unbox="all">상자에서 모두 꺼내기</button></p>' : ''}${list.length ? list.map((c, i) => `<div class="clip has"><video src="${urls[i]}#t=0.5" muted playsinline preload="metadata"></video><div><label for="w-${c.id}">${i + 1}번 영상 ${esc(c.name)}${c.box ? ' (상자에 있음)' : ''}</label><input type="text" id="w-${c.id}" data-clip="${c.id}" value="${esc(c.words.join(', '))}" placeholder="기차, 구름, 눈 와" maxlength="160" autocomplete="off"><p>${c.box ? `<button data-unbox="${c.id}">상자에서 꺼내기</button> ` : ''}<button data-drop="${c.id}">완전히 지우기</button></p></div></div>`).reverse().join('') : '<p>아직 넣은 영상이 없습니다. 영화 화면의 ‘넣어’를 눌러 넣어 주세요.</p>'}
-  <h3>놀이</h3>${check('voice', '낱말을 소리로 들려주기')}${check('asks', '가끔 부탁하기')}${check('pictures', '부탁에 그림도 보여 주기')}${check('english', '영어도 함께 보여 주기')}
-  <label for="s-choices">고를 물건 수<select id="s-choices"><option ${settings.choices === 2 ? 'selected' : ''}>2</option><option ${settings.choices === 3 ? 'selected' : ''}>3</option></select></label>
+`)}
+  ${part('backup', `<h3>놀이</h3>${check('voice', '낱말을 소리로 들려주기')}${check('asks', '가끔 부탁하기')}${check('english', '영어도 함께 보여 주기')}
   ${check('echo', '곰이 소리를 듣고 따라 하기')}<p>마이크를 씁니다. 녹음은 들려준 뒤 지웁니다.</p>
   <p><button data-test>목소리 들어 보기</button></p>
   <h3>보관하기</h3><p>영상, 낱말, 설정을 파일 하나로 저장해 둡니다. 모두 지워졌을 때 그 파일을 고르면 되살아납니다.</p>
   <p class="row"><button data-keep>파일로 보관</button><button data-restore>파일에서 되살리기</button><input type="file" hidden></p><p role="status" data-backup>${esc(at === 'backup' ? note : '')}</p>
-  <h3>앱을 켠 횟수</h3>${days.map(([d, n]) => `<p>${+d.slice(5, 7)}월 ${+d.slice(8)}일: ${n}번</p>`).join('')}
+  <h3>앱을 켠 횟수</h3>${days.map(([d, n]) => `<p>${+d.slice(5, 7)}월 ${+d.slice(8)}일: ${n}번</p>`).join('')}`)}
   <button class="done">놀이로 돌아가기</button>`;
   panel.onchange = async e => {
     const el = e.target;
@@ -56,12 +63,11 @@ async function open(onClose, note = '', at = 'backup') {
       if (!file) return;
       let text;
       try { text = await restore(file); } catch { text = '이 파일은 보관 파일이 아니거나 일부가 잘렸습니다.'; }
-      open(onClose, text);
+      open(onClose, text, 'backup');
       return;
     }
     if (el.dataset.set) settings[el.dataset.set] = el.checked;
     else if (el.id === 's-words') { settings.words = parseWords(el.value).join(', '); el.value = settings.words; }
-    else if (el.id === 's-choices') settings.choices = +el.value;
     else if (el.dataset.clip) { const c = list.find(x => x.id === +el.dataset.clip); c.words = parseWords(el.value); el.value = c.words.join(', '); await putClip(c); }
     save();
   };
@@ -83,12 +89,30 @@ async function open(onClose, note = '', at = 'backup') {
       panel.querySelector('[data-backup]').textContent = '다운로드 폴더에 저장했습니다.';
     }
     else if (e.target.closest('[data-restore]')) panel.querySelector('input[type=file]').click();
+    else if (e.target.dataset.open) {
+      tab = e.target.dataset.open;
+      panel.querySelectorAll('section').forEach(s => { s.hidden = s.dataset.tab !== tab; });
+      panel.querySelectorAll('[role=tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.open === tab));
+      panel.scrollTop = 0;
+    }
+    else if (e.target.dataset.nudge) { const top = panel.scrollTop; J.nudge(e.target.dataset.nudge, +e.target.dataset.by); await open(onClose); panel.scrollTop = top; }
+    else if (e.target.closest('[data-fill]')) { J.fillGift(); panel.close(); }
+    else if (e.target.closest('[data-reset]')) {
+      const b = e.target;
+      if (b.dataset.sure) { J.reset(); await open(onClose); }
+      else { b.dataset.sure = 1; b.textContent = '한 번 더 누르면 수준과 선물이 모두 처음으로 돌아갑니다'; }
+    }
+    else if (e.target.closest('[data-copy]')) {
+      const text = reportText(J.p()), line = panel.querySelector('[data-report]');
+      try { await navigator.clipboard.writeText(text); line.textContent = '복사했습니다.'; }
+      catch { line.innerHTML = `길게 눌러 복사하세요.<textarea readonly>${esc(text)}</textarea>`; line.querySelector('textarea').select(); }
+    }
     else if (e.target.closest('[data-test]')) say('기차');
     else if (e.target.closest('.done')) panel.close();
   };
   panel.onclose = () => { urls.forEach(URL.revokeObjectURL); urls = []; onClose(); };
   if (!panel.open) panel.showModal();
-  if (note) panel.querySelector(`[data-${at}]`).scrollIntoView({ block: 'center' });
+  if (note) panel.querySelector(`p[data-${at}]`).scrollIntoView({ block: 'center' });
 }
 
 export function parentGate(onClose) {
