@@ -80,5 +80,6 @@ dialog .has{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:ce
 dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 dialog .done{background:var(--ink);color:#fff;margin-top:20px}
 @media(max-height:480px){.toy{height:72px;min-width:68px;font-size:17px;border-width:3px}.toy svg{width:36px;height:32px}.reel .toy,.tools .toy{height:64px;min-width:60px}.words button{min-height:54px}.friend{display:none}}
-@media(max-width:560px){.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.cinema{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.words{flex-flow:row wrap;padding:0;max-height:34vh}.friend{display:none}.shelf{flex-direction:column;gap:8px}.tools{gap:7px;flex-wrap:wrap}.tools .toy{min-width:62px;height:78px}}
+@media(max-width:560px){.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.shelf{flex-direction:column;gap:8px}.tools{gap:7px;flex-wrap:wrap}.tools .toy{min-width:62px;height:78px}}
+@media(orientation:portrait){.cinema{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.words{flex-flow:row wrap;padding:0;max-height:34vh}.words button{padding:6px 18px}.friend{display:none}}
 @media(prefers-reduced-motion:reduce){.toy.call,.glow{animation:none}.smoke{display:none}}

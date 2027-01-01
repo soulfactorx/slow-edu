@@ -1,5 +1,5 @@
 // 한 번 열면 인터넷 없이도 켜진다. 파일을 고치면 npm run stamp로 VERSION을 바꾼다.
-const VERSION = 'f53fead1fc7e';
+const VERSION = '150a73bf2e48';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'fonts/do-hyeon-korean-400-normal.woff2', 'fonts/do-hyeon-latin-400-normal.woff2',

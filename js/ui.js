@@ -19,7 +19,10 @@ export function showWord(word, x = innerWidth / 2, y = innerHeight / 2, sound = 
 }
 
 /** 화면 비율이 태블릿과 비슷하면 꽉 채우고, 아니면 전체가 보이게 한다. */
-export function scene(art, extra = '') {
+export const isTall = () => innerHeight > innerWidth;
+/** tall은 세로 화면에서 보여 줄 범위. 위아래로 남는 곳은 하늘과 바닥이 채운다. */
+export function scene(art, extra = '', tall = '0 0 1280 800') {
+  if (isTall()) return `<svg viewBox="${tall}" preserveAspectRatio="xMidYMid meet" overflow="visible">${art}</svg>${extra}`;
   const ratio = innerWidth / innerHeight, fit = ratio > 1.3 && ratio < 1.85 ? 'slice' : 'meet';
   return `<svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid ${fit}" overflow="visible">${art}</svg>${extra}`;
 }
