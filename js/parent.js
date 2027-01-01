@@ -49,7 +49,7 @@ async function open(onClose, note = '', at = 'report') {
   <div class="clip"><label for="s-words">새 영상에 처음 붙일 낱말</label><input type="text" id="s-words" value="${esc(settings.words)}" placeholder="기차, 눈, 터널" maxlength="160" autocomplete="off"></div>
   <h3>영상에 나오는 낱말</h3><p>아이가 ‘빼’를 누른 영상은 지워지지 않고 상자에 들어갑니다. 완전히 지우는 것은 여기서만 됩니다.</p>${list.some(c => c.box) ? '<p class="row"><button data-unbox="all">상자에서 모두 꺼내기</button></p>' : ''}${list.length ? list.map((c, i) => `<div class="clip has"><video src="${urls[i]}#t=0.5" muted playsinline preload="metadata"></video><div><label for="w-${c.id}">${i + 1}번 영상 ${esc(c.name)}${c.box ? ' (상자에 있음)' : ''}</label><input type="text" id="w-${c.id}" data-clip="${c.id}" value="${esc(c.words.join(', '))}" placeholder="기차, 구름, 눈 와" maxlength="160" autocomplete="off"><p>${c.box ? `<button data-unbox="${c.id}">상자에서 꺼내기</button> ` : ''}<button data-drop="${c.id}">완전히 지우기</button></p></div></div>`).reverse().join('') : '<p>아직 넣은 영상이 없습니다. 영화 화면의 ‘넣어’를 눌러 넣어 주세요.</p>'}
 `)}
-  ${part('backup', `<h3>놀이</h3>${check('voice', '낱말을 소리로 들려주기')}${check('asks', '가끔 부탁하기')}${check('english', '영어도 함께 보여 주기')}
+  ${part('backup', `<h3>놀이</h3>${check('voice', '낱말을 소리로 들려주기')}${check('asks', '가끔 부탁하기')}${check('rides', '탈것을 저절로 바꾸기')}${check('english', '영어도 함께 보여 주기')}
   ${check('echo', '곰이 소리를 듣고 따라 하기')}<p>마이크를 씁니다. 녹음은 들려준 뒤 지웁니다.</p>
   <p><button data-test>목소리 들어 보기</button></p>
   <h3>보관하기</h3><p>영상, 낱말, 설정을 파일 하나로 저장해 둡니다. 모두 지워졌을 때 그 파일을 고르면 되살아납니다.</p>

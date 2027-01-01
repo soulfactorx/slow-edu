@@ -1,5 +1,6 @@
 // 기차가 서는 곳. 역, 농장, 색칠, 바다, ABC가 모두 이 장면을 쓴다.
-import { sky, station, grounds, rails, train, bear, item, items, cargoArt, icon, svg, WAGONS } from '../art.js';
+import { sky, station, grounds, bear, item, items, cargoArt, WAGONS } from '../art.js';
+import { vehicle, track, cover, ride, homeButton } from '../vehicles.js';
 import { scene, showWord, isTall, timers, pick, fly, centre, replay, esc } from '../ui.js';
 import { answer } from '../ask.js';
 import { PLACES, CRIES, INKS, NUMBERS, wordOf } from '../words.js';
@@ -21,8 +22,8 @@ export default id => function stop(root, { go, state }) {
   if (!painting) state.cargo = done;
   let kept = state.turned ? state.ask : null, ask = null, busy = false, idle;
   const key = i => wordOf(id, i);
-  root.innerHTML = scene(`${sky}<path d="M-400 400h2080v1500H-400z" fill="#dbeaf0"/>${grounds[id] || station}<g data-bubble transform="translate(${tall ? 165 : 0} 0)"></g>${bear(tall ? 430 : 270, 486, .86, { wear: J.p().wear })}${tall ? '' : '<g data-crates></g>'}${rails}<g class="leaving"><g transform="translate(${NOSE} 600)">${train(state.cargo, J.p().colors)}</g></g>${tall ? '<g data-crates></g>' : ''}`,
-    `<button class="toy back" data-do="village">${svg(icon.train)}기차</button>`, '295 60 790 980');
+  root.innerHTML = scene(`${sky}<path d="M-400 400h2080v1500H-400z" fill="#dbeaf0"/>${grounds[id] || station}<g data-bubble transform="translate(${tall ? 165 : 0} 0)"></g>${bear(tall ? 430 : 270, 486, .86, { wear: J.p().wear })}${track(ride())}<g class="leaving"><g transform="translate(${NOSE} 600)">${vehicle(ride(), state.cargo, J.p().colors)}</g></g>${cover(ride())}<g data-crates></g>`,
+    homeButton(), '295 60 790 980');
   const $ = s => root.querySelector(s), friend = $('.bear'), crates = $('[data-crates]'), bubble = $('[data-bubble]');
 
   const request = () => say(place.ask(ask.left.map(key).join(', ')));

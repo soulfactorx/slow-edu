@@ -29,3 +29,14 @@ export const GIFTS = [
   { kind: 'thing', id: '연' }, { kind: 'place', id: 'sea', word: '바다' }, { kind: 'thing', id: '차' }, { kind: 'sky', id: 'spring', word: '봄' },
   { kind: 'thing', id: '등대' }, { kind: 'place', id: 'abc', word: 'ABC' }, { kind: 'thing', id: '탑' },
 ];
+
+/** 마을을 달리는 탈것. cry는 경적, weather는 하늘에서 내리는 것. 이 차례로 저절로 바뀐다. */
+export const RIDES = {
+  train: { word: '기차', cry: '빵빵', weather: '눈' },
+  bus: { word: '버스', cry: '빵빵', weather: '비' },
+  coaster: { word: '코스터', cry: '야호', weather: '꽃' },
+  car: { word: '차', cry: '빵빵', weather: '비' },
+  boat: { word: '배', cry: '뿌우', weather: '비' },
+  rocket: { word: '로켓', cry: '슝', weather: '별' },
+};
+export const nextRide = kind => { const all = Object.keys(RIDES); return all[(all.indexOf(kind) + 1) % all.length]; };
