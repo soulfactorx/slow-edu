@@ -1,5 +1,5 @@
 import { world, LOOP, sky, ground, rails, train, icon, svg, items, face } from '../art.js';
-import { scene, showWord } from '../ui.js';
+import { scene, showWord, isTall } from '../ui.js';
 import { whistle, chug } from '../sound.js';
 import { settings } from '../store.js';
 
@@ -11,10 +11,11 @@ let at = 0; // 다른 장면에 다녀와도 달리던 곳에서 이어진다.
 export default function village(root, { go, state }) {
   let speed = state.depart ? 2 : state.speed ?? (matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 1), now = SPEEDS[speed] / 2, snowing = state.snowing ?? true, raf, last = performance.now(), beat = 0, puff = 0;
   state.depart = false;
-  const flakes = Array.from({ length: 46 }, (_, i) => ({ x: (i * 197) % 1700 - 200, y: (i * 131) % 900 - 50, r: 3 + i % 4, v: 50 + (i * 17) % 60 }));
+  const [top, bottom] = isTall() ? [-400, 1300] : [-50, 850];
+  const flakes = Array.from({ length: isTall() ? 60 : 46 }, (_, i) => ({ x: (i * 197) % 1700 - 200, y: (i * 131) % (bottom - top) + top, r: 3 + i % 4, v: 50 + (i * 17) % 60 }));
   root.innerHTML = scene(`${sky}<g>${layer(world.clouds, 'clouds')}${layer(world.far, 'far')}${ground}${layer(world.near, 'near')}${rails}<g data-smoke></g><g data-train transform="translate(${NOSE} 600)">${train(state.cargo)}</g>${layer(world.front, 'front')}</g><g data-snow pointer-events="none" fill="#fff" stroke="#a9cfdd">${flakes.map(f => `<circle r="${f.r}"/>`).join('')}</g>`,
     `<div class="dock"><div><button class="toy main" data-do="go"></button><button class="toy" data-do="whistle">${svg(icon.whistle)}빵빵</button><button class="toy" data-do="snow">${svg(icon.snow)}눈</button></div>
-     <div><button class="toy" data-do="load">${svg(items['사과'], '-60 -60 120 114')}역</button><button class="toy" data-do="bear">${svg(face, '-110 -330 220 215')}곰</button><button class="toy" data-do="cinema">${svg(icon.film)}영화</button></div></div>`);
+     <div><button class="toy" data-do="load">${svg(items['사과'], '-60 -60 120 114')}역</button><button class="toy" data-do="bear">${svg(face, '-110 -330 220 215')}곰</button><button class="toy" data-do="cinema">${svg(icon.film)}영화</button></div></div>`, '250 -100 790 1000');
   const $ = s => root.querySelector(s), groups = Object.fromEntries(Object.keys(world).map(k => [k, [...$(`[data-layer=${k}]`).children]]));
   const wheels = [...root.querySelectorAll('.wheel')], drops = [...$('[data-snow]').children], engine = $('[data-train]'), smoke = $('[data-smoke]'), ties = $('.ties');
   const goButton = $('[data-do=go]');
@@ -51,7 +52,7 @@ export default function village(root, { go, state }) {
     engine.setAttribute('transform', `translate(${NOSE} ${600 + (now ? Math.sin(at / 22) * 1.6 : 0)})`);
     flakes.forEach((f, i) => {
       f.y += f.v * dt; f.x -= now * dt * .35;
-      if (f.y > 820) f.y = -20;
+      if (f.y > bottom) f.y = top;
       if (f.x < -220) f.x += 1720;
       drops[i].setAttribute('cx', f.x); drops[i].setAttribute('cy', f.y);
     });
