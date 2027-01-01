@@ -1,33 +1,47 @@
 import village from './scenes/village.js';
-import load from './scenes/load.js';
+import stop from './scenes/stop.js';
+import bells from './scenes/bells.js';
 import bear from './scenes/bear.js';
 import cinema from './scenes/cinema.js';
 import { parentGate } from './parent.js';
 import { countOpen } from './store.js';
+import { PLACES } from './words.js';
+import * as J from './journey.js';
+import { gifts } from './gift.js';
 import { scan } from './library.js';
 import { isTall } from './ui.js';
 import { allowTurning, canInstall, install, onInstallChange } from './install.js';
 
-const scenes = { village, load, bear, cinema }, root = document.getElementById('stage');
+const scenes = { village, bear, cinema, bells, ...Object.fromEntries(Object.keys(PLACES).map(id => [id, stop(id)])) }, root = document.getElementById('stage');
 const state = { cargo: [] };
 let leave = () => {}, name, waiting;
 
 function go(next, delay = 0, turned = false) {
   clearTimeout(waiting);
   if (delay) { waiting = setTimeout(go, delay, next); return; }
-  leave();
   state.turned = next === name && turned;
-  name = next;
+  leave();
+  if (!state.turned) J.visit(next);
+  document.body.dataset.scene = name = next;
   root.replaceChildren();
   leave = scenes[next](root, { go, state });
 }
-countOpen();
+if (countOpen()) J.earn(3); // 날마다 처음 켜면 선물이 조금 차 있다.
 // 갤러리에서 공유로 들어오면 그 영상을 바로 튼다.
 const shared = new URLSearchParams(location.search).has('shared');
 if (shared) { state.shared = true; history.replaceState(null, '', './'); }
 go(shared ? 'cinema' : 'village');
 if (!shared) scan();
-parentGate(() => go(name));
+parentGate(() => go(name, 0, true));
+gifts({ go, state });
+
+// 실제로 논 시간만 센다. 1분 넘게 만지지 않으면 영상이 나올 때만 센다.
+let touched = Date.now();
+addEventListener('pointerdown', () => { touched = Date.now(); }, true);
+setInterval(() => {
+  const video = document.querySelector('.screen video'), playing = video && !video.paused;
+  if (!document.hidden && !document.querySelector('dialog[open]') && (playing || Date.now() - touched < 60000)) J.spend(name, .25);
+}, 15000);
 
 const installKey = document.getElementById('install');
 onInstallChange(() => { installKey.hidden = !canInstall(); });

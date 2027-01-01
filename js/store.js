@@ -2,18 +2,21 @@
 import { parseWords } from './ask.js';
 
 const KEY = 'train-village';
-const defaults = { voice: true, asks: true, pictures: true, english: false, choices: 2, echo: false, words: '', seen: [], days: {} };
+const defaults = { voice: true, asks: true, pictures: true, english: false, choices: 2, echo: false, words: '', seen: [], progress: null, days: {} };
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* 저장소를 못 쓰면 기본값으로 논다 */ }
 export const settings = { ...defaults, ...saved };
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* 저장하지 못해도 놀이는 계속 */ } }
 
 const pad = n => String(n).padStart(2, '0');
-export function countOpen(now = new Date()) {
-  const day = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+export const today = (now = new Date()) => `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+/** 오늘 처음 켰으면 true */
+export function countOpen() {
+  const day = today(), first = !settings.days[day];
   settings.days[day] = (settings.days[day] || 0) + 1;
   settings.days = Object.fromEntries(Object.entries(settings.days).sort().slice(-14));
   save();
+  return first;
 }
 
 let opening;
