@@ -1,0 +1,68 @@
+import { settings } from './store.js';
+
+let ctx;
+const audio = () => { ctx ??= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+
+function tone(freq, at, length, { type = 'sine', volume = .12, to = freq } = {}) {
+  const c = audio(), o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  o.frequency.exponentialRampToValueAtTime(to, t + length);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(volume, t + .03);
+  g.gain.exponentialRampToValueAtTime(.001, t + length);
+  o.connect(g).connect(c.destination);
+  o.start(t); o.stop(t + length);
+}
+const quiet = play => () => { try { play(); } catch { /* 소리가 없어도 놀이는 계속 */ } };
+export const whistle = quiet(() => [0, .38].forEach((at, i) => [523, 659, 784].forEach(f => tone(f, at, i ? .8 : .28, { type: 'triangle', volume: .07 }))));
+export const chug = quiet(() => tone(95, 0, .09, { type: 'square', volume: .025, to: 55 }));
+export const pop = quiet(() => tone(420, 0, .12, { to: 780 }));
+export const thud = quiet(() => tone(190, 0, .16, { volume: .2, to: 70 }));
+export const munch = quiet(() => [0, .28, .56, .84].forEach(t => tone(240, t, .09, { type: 'sawtooth', volume: .05, to: 110 })));
+export const giggle = quiet(() => [0, .12, .24, .36].forEach((t, i) => tone(500 + i * 60, t, .1, { type: 'triangle', to: 720 })));
+export const hooray = quiet(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .3, { type: 'triangle' })));
+
+// 기기의 한국어 목소리를 먼저 쓰고, 없으면 Claude 페이지의 목소리를 쓴다.
+let claudeVoice = null;
+window.claude?.use?.('tts').then(t => { claudeVoice = t; }).catch(() => {});
+const synth = window.speechSynthesis;
+synth?.getVoices();
+export function say(text) {
+  if (!settings.voice) return;
+  const english = /^[a-z ]+$/i.test(text), lang = english ? 'en' : 'ko';
+  const voice = synth?.getVoices().find(v => v.lang.toLowerCase().startsWith(lang));
+  if (!voice && claudeVoice) return void claudeVoice.speak(text, { rate: .85, language: lang }).catch(() => {});
+  if (!synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = english ? 'en-US' : 'ko-KR';
+  if (voice) u.voice = voice;
+  u.rate = .8; u.pitch = 1.1;
+  synth.speak(u);
+}
+
+/** 짧게 듣고 조금 높은 소리로 되돌려 준다. 녹음은 저장하지 않는다. */
+export async function echo(onState) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  try {
+    onState('live');
+    const rec = new MediaRecorder(stream), parts = [];
+    rec.ondataavailable = e => parts.push(e.data);
+    const ended = new Promise(ok => { rec.onstop = ok; });
+    rec.start();
+    setTimeout(() => rec.state !== 'inactive' && rec.stop(), 2500);
+    await ended;
+    onState('play');
+    const c = audio(), buffer = await c.decodeAudioData(await new Blob(parts, { type: rec.mimeType }).arrayBuffer());
+    const source = c.createBufferSource();
+    source.buffer = buffer; source.playbackRate.value = 1.3;
+    source.connect(c.destination);
+    const played = new Promise(ok => { source.onended = ok; });
+    source.start();
+    await played;
+  } finally {
+    stream.getTracks().forEach(t => t.stop());
+    onState('idle');
+  }
+}
