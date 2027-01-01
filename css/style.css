@@ -1,3 +1,5 @@
+@font-face{font-family:"Do Hyeon";src:url(../fonts/do-hyeon-korean-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Do Hyeon";src:url(../fonts/do-hyeon-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{color-scheme:light;--red:#d93a2b;--cream:#fff4dc;--ink:#23303a;--sky:#7fcbe0;--snow:#f7fbfd}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -24,6 +26,9 @@ button:focus-visible,[data-tap]:focus-visible{outline:4px solid #1463a5;outline-
 #word small{display:block;font-size:.42em;text-align:center}
 #word.on{animation:word 1.7s ease-out both}
 @keyframes word{0%{opacity:0;scale:.5}12%{opacity:1;scale:1.08}20%,80%{opacity:1;scale:1}100%{opacity:0;scale:1}}
+
+#install{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:50%;translate:-50% 0;min-height:64px;padding:8px 26px;border:4px solid var(--ink);border-radius:20px;background:#ffe08a;font-size:26px;box-shadow:0 5px 0 var(--ink)}
+#install[hidden]{display:none}
 
 #parent{position:fixed;z-index:6;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:48px;height:48px;padding:2px;border:0;background:none;opacity:.55}
 #parent circle{fill:var(--ink)}
@@ -67,6 +72,7 @@ dialog input[type=text],dialog select{font:inherit;padding:10px;border:2px solid
 dialog .clip{padding:10px 0;border-bottom:1px solid #d6dfe4}
 dialog .clip label{display:block;border:0}dialog .clip input{width:100%}
 dialog button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 dialog .done{background:var(--ink);color:#fff;margin-top:20px}
 @media(max-height:480px){.toy{height:72px;min-width:68px;font-size:17px;border-width:3px}.toy svg{width:36px;height:32px}.reel .toy{height:64px}.words button{min-height:54px}.friend{display:none}}
 @media(max-width:560px){.toy{min-width:62px;height:82px;font-size:17px;padding:4px}.toy.main{min-width:72px}.toy svg{width:38px;height:34px}.dock,.dock div{gap:7px}.dock{flex-direction:column;align-items:center}.cinema{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr)}.words{flex-flow:row wrap;padding:0;max-height:34vh}.friend{display:none}}

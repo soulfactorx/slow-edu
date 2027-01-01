@@ -1,6 +1,7 @@
 import { sky, ground, rails, train, bear, icon, svg, world } from '../art.js';
 import { showWord, replay, esc } from '../ui.js';
 import { clips, putClip } from '../store.js';
+import { keepStorage } from '../install.js';
 import { earButton, listen } from '../echo.js';
 import { whistle, hooray } from '../sound.js';
 
@@ -43,6 +44,7 @@ export default function cinema(root, { go, state }) {
     file.value = '';
     if (!blob) return;
     const clip = { id: Date.now(), name: blob.name, blob, words: [] };
+    keepStorage();
     await putClip(clip);
     if (alive) refresh(clip.id);
   };
