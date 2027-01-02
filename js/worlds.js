@@ -55,17 +55,22 @@ const sea = '<path d="M-400 500h2080v1400H-400z" fill="#58b3dc"/>';
 /** 집을 섬이나 돌 위에 세운다. 우주에서는 로켓에 가리지 않게 띄운다. */
 const stand = (w, art) => !w?.base ? art : w.space ? on(-150, w.base + art) : w.base + art;
 
-/** things는 선물로 열린 풍경과 놀이터, places는 그중 놀이터. 바다와 우주에는 놀이터만 섬이나 돌 위에 놓는다. */
-export function worldOf(kind, things, places) {
+/** 세차는 처음부터 있다. things는 선물로 열린 풍경과 놀이터, places는 그중 놀이터. 바다와 우주에는 놀이터만 섬이나 돌 위에 놓는다. */
+export function worldOf(kind, things, places, locked = false) {
   const w = WORLDS[kind], found = !w || w.gifts ? things : places;
   const near = !w ? [...world.near] : [
     ...w.things.map((t, i) => ({ x: SPOTS[i], w: 420, art: t === '나무' ? tree(.9 + i % 3 * .15) : art[t] })),
     ...[[640, '#f2c14b', '역', 'load', `<g transform="translate(196 -40) scale(.9)">${items.사과}</g>`], [2640, '#d98e6a', '곰', 'bear', ''], [4420, '#b9566a', '영화', 'cinema', '']].map(([x, ...h]) => ({ x, w: 420, art: stand(w, house(0, ...h)) })),
   ];
   let x = LOOP + 60;
+  const wash = `<g transform="translate(0 -270)" fill="#dff4fb" ${line}><circle cx="-24" cy="6" r="20"/><circle cx="8" cy="-14" r="28"/><circle cx="38" cy="10" r="15"/></g>`;
+  near.push({ x, w: 420, art: stand(w, house(0, ...HOUSES.wash, 'wash', wash)) }); x += 520;
   for (const id of found) { near.push({ id, x, w: 420, art: HOUSES[id] ? stand(w, house(0, ...HOUSES[id], id, '')) : scenery[id] }); x += 520; }
+  // 다음에 열릴 놀이터는 선물로 싸여 있다.
+  if (locked) { near.push({ x, w: 420, art: stand(w, `<g transform="translate(0 560)" data-tap="locked" data-word="선물"><path d="M-110 0v-130h220V0z" fill="#8a5bb0" ${line}/><path d="M-130-130h260v-46h-260z" fill="#b79ad0" ${line}/><path d="M-18 0v-176h36V0z" fill="#f2c14b" ${line}/><path d="M0-176q-80-80-84-24t84 24q80 32 84-24t-84 24" fill="none" stroke="#f2c14b" stroke-width="20"/><text x="-62" y="-42" font-size="76" style="fill:#fff">?</text><text x="64" y="-42" font-size="76" style="fill:#fff">?</text></g>`) }); x += 520; }
+  const stages = near.flatMap(n => { const id = n.art.match(/data-tap="(?!thing|locked)(\w+)"/)?.[1]; return id ? [{ id, x: n.x }] : []; }).sort((a, b) => a.x - b.x);
   const layers = !w ? { clouds: world.clouds, far: world.far, near, front: world.front } : { clouds: w.space ? [] : world.clouds, far: w.far, near, front: [{ x: 1300, w: TUNNEL * 2, art: w.front }] };
-  return { layers, loop: found.length ? x : LOOP, space: !!w?.space, sky: w ? skyOf(...w.sky) : sky, ground: !w ? ground : w.land ? groundOf(...w.land) : w.space ? '<path d="M-400 790h2080v1200H-400z" fill="#3b2a66"/>' : sea };
+  return { layers, loop: x, stages, space: !!w?.space, sky: w ? skyOf(...w.sky) : sky, ground: !w ? ground : w.land ? groundOf(...w.land) : w.space ? '<path d="M-400 790h2080v1200H-400z" fill="#3b2a66"/>' : sea };
 }
 
 /** 롤러코스터 길의 높이. 터널과 처음 부분은 평평하다. */

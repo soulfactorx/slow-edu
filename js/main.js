@@ -3,6 +3,7 @@ import stop from './scenes/stop.js';
 import bells from './scenes/bells.js';
 import bear from './scenes/bear.js';
 import cinema from './scenes/cinema.js';
+import wash from './scenes/wash.js';
 import { parentGate } from './parent.js';
 import { countOpen, settings, save } from './store.js';
 import { PLACES, nextRide } from './words.js';
@@ -12,7 +13,7 @@ import { scan } from './library.js';
 import { isTall } from './ui.js';
 import { allowTurning, canInstall, install, onInstallChange } from './install.js';
 
-const scenes = { village, bear, cinema, bells, ...Object.fromEntries(Object.keys(PLACES).map(id => [id, stop(id)])) }, root = document.getElementById('stage');
+const scenes = { village, bear, cinema, bells, wash, ...Object.fromEntries(Object.keys(PLACES).map(id => [id, stop(id)])) }, root = document.getElementById('stage');
 const state = { cargo: [] };
 let leave = () => {}, name, waiting;
 

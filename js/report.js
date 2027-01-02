@@ -10,7 +10,7 @@ const rate = (a, n) => n ? `${n}번 중 ${a}번` : '아직 없음';
 export function collect(p) {
   const days = Object.entries(p.log).sort().reverse(), week = days.slice(0, 7).map(d => d[1]);
   const asksOf = d => Object.values(d.asks), total = (list, k) => sum(list, d => sum(asksOf(d), a => a[k]));
-  const plays = ['load', 'bear', ...opened(p, 'place')].map(name => {
+  const plays = ['drive', 'load', 'bear', ...opened(p, 'place')].map(name => {
     const a = days.map(d => d[1].asks[name]).filter(Boolean);
     return { name, level: levelOf(p, name), top: topLevel(name), text: describe(name, levelOf(p, name)), all: sum(a, x => x.all), alone: sum(a, x => x.alone), left: sum(a, x => x.left) };
   });
