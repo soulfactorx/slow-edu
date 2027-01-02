@@ -42,7 +42,7 @@ export function gifts({ go, state }) {
         if (g.kind === 'place') { state.show = g.id; go(g.id); }
         else if (g.kind === 'act') { state.act = g.id; go('bear'); }
         else {
-          if (['boat', 'rocket'].includes(ride()) || (g.id === 'spring')) { settings.ride = 'train'; save(); }
+          if (!['train', 'bus', 'car'].includes(ride()) || (g.id === 'spring')) { settings.ride = 'train'; save(); }
           if (g.id === 'night') J.change({ night: true }); if (g.id === 'spring') state.snowing = false; state.show = g.id; go('village');
         }
       }

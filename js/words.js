@@ -18,7 +18,7 @@ export const PLACES = {
   sea: { sign: '바다', list: NUMBERS, base: 3, ask: w => `${w} 줘` },
   abc: { sign: 'ABC', list: ITEMS, base: 4, ask: w => w, en: true },
 };
-export const NAMES = { village: '기차 마을', load: '역', bear: '곰', cinema: '영화', farm: '농장', paint: '색칠', bells: '종', sea: '바다', abc: 'ABC' };
+export const NAMES = { village: '운전', drive: '운전', wash: '세차', load: '역', bear: '곰', cinema: '영화', farm: '농장', paint: '색칠', bells: '종', sea: '바다', abc: 'ABC' };
 export const wordOf = (place, item) => PLACES[place]?.en ? item.en : item.word;
 
 /** 선물 상자에서 차례로 나오는 것. thing 마을 풍경, act 곰과 할 일, place 새 놀이터, sky 하늘과 계절 */

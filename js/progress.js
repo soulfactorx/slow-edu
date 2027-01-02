@@ -1,5 +1,5 @@
 // 아이가 노는 모습을 보고 난이도와 새로 나올 것을 정하는 규칙. 화면과 저장소를 모른다.
-import { PLACES, GIFTS, FOODS, wordOf } from './words.js';
+import { PLACES, GIFTS, FOODS, ITEMS, wordOf } from './words.js';
 
 /** n 고를 수, picture 부탁에 그림, label 물건에 글자, need 한 번에 부탁하는 수 */
 export const LADDER = [
@@ -35,7 +35,7 @@ export function day(p, date) {
 export const isKnown = (p, w) => { const s = p.words[w]; return !!s && s.right >= 3 && s.row >= 2; };
 /** 지금 나올 낱말. 익힌 만큼 새 낱말이 더해진다. */
 export function pool(p, name) {
-  const { list, base } = name === 'bear' ? { list: FOODS, base: 5 } : PLACES[name];
+  const { list, base } = { bear: { list: FOODS, base: 5 }, drive: { list: ITEMS, base: 5 } }[name] || PLACES[name];
   return list.slice(0, Math.max(LADDER[levelOf(p, name)].n, base + list.filter(i => isKnown(p, wordOf(name, i))).length));
 }
 /** 자주 나올수록 큰 수. 처음 보거나 어려운 낱말을 더 자주 부탁한다. */

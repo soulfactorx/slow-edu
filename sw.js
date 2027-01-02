@@ -1,11 +1,11 @@
 // 한 번 열면 인터넷 없이도 켜진다. 파일을 고치면 npm run stamp로 VERSION을 바꾼다.
-const VERSION = 'e56e94de7e00';
+const VERSION = '6d402f4762c2';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'fonts/do-hyeon-korean-400-normal.woff2', 'fonts/do-hyeon-latin-400-normal.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
-  'js/main.js', 'js/ask.js', 'js/words.js', 'js/progress.js', 'js/journey.js', 'js/gift.js', 'js/report.js', 'js/art-more.js', 'js/vehicles.js', 'js/worlds.js', 'js/store.js', 'js/sound.js', 'js/art.js', 'js/ui.js', 'js/echo.js', 'js/parent.js', 'js/install.js', 'js/library.js', 'js/backup.js',
-  'js/scenes/village.js', 'js/scenes/stop.js', 'js/scenes/bells.js', 'js/scenes/bear.js', 'js/scenes/cinema.js',
+  'js/main.js', 'js/ask.js', 'js/words.js', 'js/progress.js', 'js/journey.js', 'js/gift.js', 'js/report.js', 'js/art-more.js', 'js/vehicles.js', 'js/drive.js', 'js/worlds.js', 'js/store.js', 'js/sound.js', 'js/art.js', 'js/ui.js', 'js/echo.js', 'js/parent.js', 'js/install.js', 'js/library.js', 'js/backup.js',
+  'js/scenes/village.js', 'js/scenes/stop.js', 'js/scenes/wash.js', 'js/scenes/bells.js', 'js/scenes/bear.js', 'js/scenes/cinema.js',
 ];
 const CACHE = `train-village-${VERSION}`;
 

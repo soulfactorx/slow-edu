@@ -54,7 +54,7 @@ export const TUNNEL = 1000;
 export const tunnel = `<g data-tap="thing" data-word="터널"><path d="M0 660V430q20-60 90-70 90-150 250-170 190-60 350 60 170 40 220 130 80 20 90 80v200z" fill="#8ea7ad" ${line}/><path d="M92 352q80-150 250-164 190-58 348 60 130 30 192 104-60-20-96 10-50-40-110 0-60-60-130-10-80-50-140 10-70-50-140 0-70-50-174-10z" fill="#f7fbfd"/><path d="M0 660V450q0-26 26-26h24v236zM1000 660V450q0-26-26-26h-24v236z" fill="#5d6b73" ${line}/><path d="M2 500h46M2 550h46M2 600h46M952 500h46M952 550h46M952 600h46" stroke="#c9d3d8" stroke-width="4"/><text x="500" y="420" font-size="64" fill="#fff">터널</text></g>`;
 
 export const LOOP = 5600;
-export const HOUSES = { farm: ['#d93a2b', '농장'], paint: ['#b79ad0', '색칠'], bells: ['#f2c14b', '종'], sea: ['#58b3dc', '바다'], abc: ['#8fb7e0', 'ABC'] };
+export const HOUSES = { wash: ['#9fd3ee', '세차'], farm: ['#d93a2b', '농장'], paint: ['#b79ad0', '색칠'], bells: ['#f2c14b', '종'], sea: ['#58b3dc', '바다'], abc: ['#8fb7e0', 'ABC'] };
 export const world = {
   clouds: [[200, 120, 1], [760, 190, .7], [1250, 100, 1.1], [1750, 170, .8]].map(([x, y, s]) => ({ x, w: 300, art: cloud(0, y, s) })),
   far: [[200, 330, 330, '#7fb0c4'], [760, 400, 420, '#6ba0b8'], [1330, 330, 300, '#7fb0c4'], [1850, 420, 390, '#6ba0b8']].map(([x, w, h, c]) => ({ x, w: 900, art: mountain(0, w, h, c) })),

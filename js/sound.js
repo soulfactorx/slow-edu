@@ -19,6 +19,12 @@ export const whistle = quiet(() => [0, .38].forEach((at, i) => [523, 659, 784].f
 export const chug = quiet(() => tone(95, 0, .09, { type: 'square', volume: .025, to: 55 }));
 export const pop = quiet(() => tone(420, 0, .12, { to: 780 }));
 export const thud = quiet(() => tone(190, 0, .16, { volume: .2, to: 70 }));
+/** 별을 모을 때마다 조금씩 높아진다. */
+export const pling = n => quiet(() => { tone(587 * 2 ** (n / 6), 0, .3, { type: 'triangle', volume: .13 }); tone(1174 * 2 ** (n / 6), .07, .3, { volume: .06 }); })();
+export const hop = quiet(() => tone(260, 0, .22, { type: 'triangle', to: 620 }));
+export const boing = quiet(() => [0, .12, .24].forEach((t, i) => tone(200 + i * 90, t, .16, { type: 'triangle', to: 480 + i * 160 })));
+export const crash = quiet(() => [0, .05, .1].forEach((t, i) => tone(240 - i * 50, t, .14, { type: 'square', volume: .05, to: 60 })));
+export const splash = quiet(() => [0, .1, .2, .3, .4].forEach((t, i) => tone(900 - i * 90, t, .12, { volume: .05, to: 500 })));
 /** 탈것마다 다른 경적 */
 const horns = {
   train: whistle,
